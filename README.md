@@ -24,33 +24,4 @@ This project builds a complete machine learning pipeline for predicting Premier 
 
 - **End to End Pipeline**  
   Automated ingestion → preprocessing → feature generation → model training → evaluation.
-
----
-
-## Project Structure
-
-```text
-project root/
-│
-├── data/
-│   └── Book1_with_features.xlsx
-│
-├── src/
-│   ├── elo.py
-│   ├── recent_form.py
-│   ├── head_to_head.py
-│   ├── home_away.py
-│   ├── average_goals.py
-│   ├── rest.py
-│   ├── features.py
-│   ├── train.ipynb
-│   └── train_pipeline.py
-│
-├── graphs/
-│   └── elo_visualizations.png   # examples
-│
-├── models/
-│   └── trained_models.pkl       # optional
-│
-├── requirements.txt
-└── README.md
+  
