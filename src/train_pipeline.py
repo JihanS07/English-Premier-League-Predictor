@@ -175,6 +175,12 @@ def main():
     X_train, X_test, y_train, y_test = chronological_split(df, X, y)
     print(f"Training size: {len(X_train)} | Test size: {len(X_test)}")
 
+    # A team's first match has no previous game to count rest days from.
+    # Fill gaps with the training median so nothing leaks from the test set.
+    train_medians = X_train.median()
+    X_train = X_train.fillna(train_medians)
+    X_test = X_test.fillna(train_medians)
+
     models = train_models(X_train, y_train)
     best_name, best_acc = evaluate_models(models, X_test, y_test, labeler)
 
