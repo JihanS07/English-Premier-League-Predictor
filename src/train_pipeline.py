@@ -76,7 +76,8 @@ def create_feature_target(df: pd.DataFrame):
     labeler = LabelEncoder()
     df["target"] = labeler.fit_transform(df["result"])
 
-    meta_cols = ["Team 1", "Team 2", "Date", "FT", "result", "target"]
+    # goals come from the final score, so they can not be features
+    meta_cols = ["Team 1", "Team 2", "Date", "FT", "result", "target", "goals_team1", "goals_team2"]
     # Use only numeric columns as features
     feature_cols = [
         c for c in df.columns
