@@ -65,9 +65,11 @@ def add_h2h_points(df, lookback_years=5, decay=0.9):
     team1_col = "Team 1" if "Team 1" in df.columns else "Team1"
     team2_col = "Team 2" if "Team 2" in df.columns else "Team2"
 
-    def compute_ppg_for(teamA, teamB):
-        matches = df[((df[team1_col] == teamA) & (df[team2_col] == teamB)) |
-                     ((df[team1_col] == teamB) & (df[team2_col] == teamA))]
+    def compute_ppg_for(teamA, teamB, before):
+        # only matches played before this one, otherwise the result leaks into the feature
+        matches = df[(((df[team1_col] == teamA) & (df[team2_col] == teamB)) |
+                      ((df[team1_col] == teamB) & (df[team2_col] == teamA))) &
+                     (df["Date"] < before)]
 
         if matches.empty:
             return 0.0
@@ -97,7 +99,7 @@ def add_h2h_points(df, lookback_years=5, decay=0.9):
         return total_weighted_points / total_weight if total_weight > 0 else 0
 
     
-    df["PPG_Team1_vs_Team2"] = df.apply(lambda row: compute_ppg_for(row[team1_col], row[team2_col]), axis=1)
-    df["PPG_Team2_vs_Team1"] = df.apply(lambda row: compute_ppg_for(row[team2_col], row[team1_col]), axis=1)
+    df["PPG_Team1_vs_Team2"] = df.apply(lambda row: compute_ppg_for(row[team1_col], row[team2_col], row["Date"]), axis=1)
+    df["PPG_Team2_vs_Team1"] = df.apply(lambda row: compute_ppg_for(row[team2_col], row[team1_col], row["Date"]), axis=1)
 
     return df

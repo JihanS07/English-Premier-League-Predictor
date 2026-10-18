@@ -7,6 +7,8 @@ from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 import joblib
 
+from recent_form import add_h2h_points
+
 
 # Project paths
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -168,6 +170,7 @@ def evaluate_models(models, X_test, y_test, labeler):
 def main():
     print(f"Loading data from: {DATA_PATH}")
     df = load_data()
+    df = add_h2h_points(df, lookback_years=5, decay=0.9)
 
     X, y, df, feature_cols, labeler = create_feature_target(df)
     print(f"Number of matches: {len(df)}")
