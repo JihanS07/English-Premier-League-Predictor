@@ -30,7 +30,7 @@ def load_data(path: Path | None = None) -> pd.DataFrame:
             raise ValueError(f"Missing required column: {col}")
 
     # Ensure datetime
-    if not np.issubdtype(df["Date"].dtype, np.datetime64):
+    if not pd.api.types.is_datetime64_any_dtype(df["Date"]):
         df["Date"] = pd.to_datetime(df["Date"])
 
     return df
@@ -80,7 +80,7 @@ def create_feature_target(df: pd.DataFrame):
     # Use only numeric columns as features
     feature_cols = [
         c for c in df.columns
-        if c not in meta_cols and np.issubdtype(df[c].dtype, np.number)
+        if c not in meta_cols and pd.api.types.is_numeric_dtype(df[c])
     ]
 
     X = df[feature_cols]
